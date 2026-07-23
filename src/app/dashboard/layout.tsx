@@ -90,6 +90,13 @@ export default async function DashboardLayout({
                                 <Package2 className="h-4 w-4" />
                                 <span>Reporte de Cajas</span>
                             </Link>
+                            <Link
+                                href="/dashboard/smartcard"
+                                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+                            >
+                                <Package2 className="h-4 w-4" />
+                                <span>SMART CARD</span>
+                            </Link>
                             {isAdmin && (
                                 <>
                                     <div className="mt-4 mb-2 px-4 text-xs font-semibold text-muted-foreground"><span>Administración</span></div>
@@ -171,6 +178,12 @@ export default async function DashboardLayout({
                                     className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
                                 >
                                     <span>Reporte de Cajas</span>
+                                </Link>
+                                <Link
+                                    href="/dashboard/smartcard"
+                                    className="mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
+                                >
+                                    <span>SMART CARD</span>
                                 </Link>
                             </nav>
                         </SheetContent>

@@ -1,13 +1,11 @@
 import { createClient } from '@/utils/supabase/server'
-import { ActiveBoxesList } from '../dispatch/active-boxes-list'
 import { buttonVariants } from '@/components/ui/button'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { Box, History, Package } from 'lucide-react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { PalletsView } from './pallets-view'
 import { getActivePallets } from './pallet-actions'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { ShipmentsTabsWrapper } from './shipments-tabs-wrapper'
 
 export default async function ShipmentsPage({
     searchParams,
@@ -57,7 +55,6 @@ export default async function ShipmentsPage({
         : { data: null }
     const isAdmin = userData?.role === 'admin' || userData?.role === 'super_admin'
 
-    // Default tab from URL
     const defaultTab = tab === 'tarimas' ? 'tarimas' : 'cajas'
 
     return (
@@ -101,31 +98,14 @@ export default async function ShipmentsPage({
                 </Card>
             </div>
 
-            {/* ── Tabs ───────────────────────────────────────────────────── */}
-            <Tabs defaultValue={defaultTab}>
-                <TabsList className="grid w-full max-w-xs grid-cols-2">
-                    <TabsTrigger value="cajas">📦 Cajas Sueltas</TabsTrigger>
-                    <TabsTrigger value="tarimas">🏗️ Tarimas</TabsTrigger>
-                </TabsList>
-
-                {/* ─ Cajas Sueltas ─────────────────────────────────────── */}
-                <TabsContent value="cajas" className="mt-6">
-                    <ActiveBoxesList
-                        boxes={availableBoxes || []}
-                        models={[]}
-                        isAdmin={isAdmin}
-                        mode="shipping"
-                    />
-                </TabsContent>
-
-                {/* ─ Tarimas ───────────────────────────────────────────── */}
-                <TabsContent value="tarimas" className="mt-6">
-                    <PalletsView
-                        pallets={activePallets}
-                        availableBoxes={(allActiveBoxes || []).filter(b => !b.pallet_id)}
-                    />
-                </TabsContent>
-            </Tabs>
+            {/* ── Tabs (client-only to avoid Radix useId SSR mismatch) ───── */}
+            <ShipmentsTabsWrapper
+                availableBoxes={availableBoxes || []}
+                allActiveBoxes={allActiveBoxes || []}
+                activePallets={activePallets}
+                isAdmin={isAdmin}
+                defaultTab={defaultTab}
+            />
         </div>
     )
 }
